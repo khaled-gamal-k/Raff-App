@@ -33,6 +33,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "متابعة مع جوجل",
     ),
     "create_account": MessageLookupByLibrary.simpleMessage("إنشاء حساب"),
+    "create_your_account": MessageLookupByLibrary.simpleMessage("أنشئ حسابك"),
     "email": MessageLookupByLibrary.simpleMessage("البريد الإلكتروني"),
     "email_example": MessageLookupByLibrary.simpleMessage("name@example.com"),
     "empty_email_error": MessageLookupByLibrary.simpleMessage(
@@ -65,6 +66,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "يجب أن تكون كلمة المرور مكونة من 8 أحرف على الأقل",
     ),
     "sign_up": MessageLookupByLibrary.simpleMessage("التسجيل"),
+    "signup_description": MessageLookupByLibrary.simpleMessage(
+      "جهّز رفّك في دقيقة.",
+    ),
     "toggle_lang": MessageLookupByLibrary.simpleMessage("English"),
   };
 }

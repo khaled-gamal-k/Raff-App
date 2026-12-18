@@ -71,7 +71,11 @@ class _LoginScreenState extends State<LoginScreen> {
                       SvgPicture.asset(AppConstants.svgCovers),
 
                       Text(context.l10n.app_name, style: AppTextStyles.headline36ExBold),
-                      Text(context.l10n.app_description, style: AppTextStyles.body15Muted),
+                      Text(
+                        context.l10n.app_description,
+                        style: AppTextStyles.body15Muted,
+                        textAlign: .center,
+                      ),
                       5.height,
 
                       //! Email TextField
