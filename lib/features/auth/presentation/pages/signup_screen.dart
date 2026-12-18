@@ -73,8 +73,12 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       SvgPicture.asset(AppConstants.svgCovers, height: 130.h),
                       5.height,
 
-                      Text(context.l10n.app_name, style: AppTextStyles.headline36ExBold),
-                      Text(context.l10n.app_description, style: AppTextStyles.body15Muted),
+                      Text(context.l10n.create_your_account, style: AppTextStyles.headline36ExBold),
+                      Text(
+                        context.l10n.app_description,
+                        style: AppTextStyles.body15Muted,
+                        textAlign: .center,
+                      ),
                       5.height,
 
                       //! Name TextField
@@ -153,7 +157,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       //! Login Button
                       AppButton(label: context.l10n.login, onTap: _submitLogin),
 
-                      
                       _orRow(context),
 
                       //! Continue with Google Button

@@ -69,7 +69,7 @@ class _AppLoaderState extends State<AppLoader> with SingleTickerProviderStateMix
     if (!widget.withBackground) return dots;
 
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 18.h),
+      padding: .symmetric(horizontal: 24.w, vertical: 18.h),
       decoration: BoxDecoration(
         color: AppColors.surface,
         borderRadius: .circular(16.r),

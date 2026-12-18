@@ -215,6 +215,26 @@ class S {
     );
   }
 
+  /// `Create your account`
+  String get create_your_account {
+    return Intl.message(
+      'Create your account',
+      name: 'create_your_account',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Set up your Raff in a minute.`
+  String get signup_description {
+    return Intl.message(
+      'Set up your Raff in a minute.',
+      name: 'signup_description',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `New here?`
   String get new_here {
     return Intl.message('New here?', name: 'new_here', desc: '', args: []);

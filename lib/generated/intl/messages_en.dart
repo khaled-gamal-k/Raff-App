@@ -33,6 +33,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Continue with Google",
     ),
     "create_account": MessageLookupByLibrary.simpleMessage("Create an account"),
+    "create_your_account": MessageLookupByLibrary.simpleMessage(
+      "Create your account",
+    ),
     "email": MessageLookupByLibrary.simpleMessage("Email"),
     "email_example": MessageLookupByLibrary.simpleMessage("name@example.com"),
     "empty_email_error": MessageLookupByLibrary.simpleMessage(
@@ -65,6 +68,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Password must be at least 8 characters",
     ),
     "sign_up": MessageLookupByLibrary.simpleMessage("Sign up"),
+    "signup_description": MessageLookupByLibrary.simpleMessage(
+      "Set up your Raff in a minute.",
+    ),
     "toggle_lang": MessageLookupByLibrary.simpleMessage("عربى"),
   };
 }
