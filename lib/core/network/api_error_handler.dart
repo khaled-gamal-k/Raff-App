@@ -31,7 +31,6 @@ class ServerFailure extends ApiErrorHandler {
   }
 
   factory ServerFailure.fromAuthException(AuthException error) {
-    // A network failure also arrives as an AuthException subclass.
     if (error is AuthRetryableFetchException) {
       return ServerFailure('Couldn’t connect. Please check your internet.');
     }
@@ -55,7 +54,6 @@ class ServerFailure extends ApiErrorHandler {
       'otp_expired' => ServerFailure('This link or code has expired. Please request a new one.'),
       'validation_failed' ||
       'email_address_invalid' => ServerFailure('Please check your email and password.'),
-      // Older versions may not send a code, so fall back to the message.
       _ when error.message.toLowerCase().contains('invalid login credentials') => ServerFailure(
         'Incorrect email or password.',
       ),
@@ -74,6 +72,7 @@ class ServerFailure extends ApiErrorHandler {
       _ => ServerFailure('Something went wrong. Please try again.'),
     };
   }
+
   factory ServerFailure.fromDioException(DioException error) {
     try {
       if (error.response != null) {

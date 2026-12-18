@@ -11,6 +11,7 @@ import '../../../../core/extensions/widgets_extensions.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/shared/widgets/app_button.dart';
 import '../../../../core/shared/widgets/gradient_bg.dart';
+import '../../../../core/shared/widgets/lang_cubit.dart';
 import '../../../../core/theme/text_style.dart';
 import '../../../../core/utils/app_constants.dart';
 import '../cubit/auth_cubit.dart';
@@ -62,6 +63,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   key: _formKey,
                   autovalidateMode: _autoValidateMode,
                   child: Column(
+                    spacing: 5.h,
                     crossAxisAlignment: .center,
                     children: [
                       //! Toggle Language Card
@@ -69,11 +71,11 @@ class _SignUpScreenState extends State<SignUpScreen> {
 
                       //! App Logo & Description
                       SvgPicture.asset(AppConstants.svgCovers, height: 130.h),
-                      10.height,
+                      5.height,
 
                       Text(context.l10n.app_name, style: AppTextStyles.headline36ExBold),
                       Text(context.l10n.app_description, style: AppTextStyles.body15Muted),
-                      10.height,
+                      5.height,
 
                       //! Name TextField
                       AuthTextField(
@@ -109,7 +111,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           return null;
                         },
                       ),
-                      10.height,
 
                       //! Password TextField
                       AuthTextField(
@@ -145,18 +146,15 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           return null;
                         },
                       ),
-                      5.height,
 
                       //! Forgot Password Button
                       _forgotPasswordButton(context),
-                      5.height,
 
                       //! Login Button
                       AppButton(label: context.l10n.login, onTap: _submitLogin),
-                      8.height,
 
+                      
                       _orRow(context),
-                      8.height,
 
                       //! Continue with Google Button
                       // TODO: hide or disable until Google sign-in is built.
@@ -220,7 +218,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
     ],
   );
 
-  void _toggleLang() {}
+  void _toggleLang() async => await context.read<LanguageCubit>().toggle();
 
   void _forgotPassword() {}
 
