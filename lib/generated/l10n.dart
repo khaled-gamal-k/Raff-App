@@ -60,10 +60,10 @@ class S {
     return Intl.message('Raff', name: 'app_name', desc: '', args: []);
   }
 
-  /// `Everything you want to play and watch, in one place.`
+  /// `Everything you want to play and watch, in one shelf.`
   String get app_description {
     return Intl.message(
-      'Everything you want to play and watch, in one place.',
+      'Everything you want to play and watch, in one shelf.',
       name: 'app_description',
       desc: '',
       args: [],
