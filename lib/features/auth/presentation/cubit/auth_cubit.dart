@@ -1,6 +1,10 @@
+import 'dart:developer';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+import '../../../../core/services/prefs_service.dart';
+import '../../../../core/utils/app_constants.dart';
 import '../../data/repos/auth_repo.dart';
 
 part 'auth_state.dart';
@@ -46,11 +50,14 @@ class AuthCubit extends Cubit<AuthState> {
     );
   }
 
-  void checkLoginStatus() async {
+  Future<void> checkLoginStatus() async {
     emit(const AuthState.loading());
-    final isLoggedIn = await _authRepo.isLoggedIn();
+    final isLoggedIn = _authRepo.isLoggedIn();
+    log('User is logged in: $isLoggedIn');
+    await Future.delayed(const Duration(seconds: 2));
+    await PrefsService.setData(AppConstants.isLoggedIn, isLoggedIn);
     if (isLoggedIn) {
-      emit(const AuthState.success());
+      emit(const AuthState.loggedIn());
     } else {
       emit(const AuthState.initial());
     }

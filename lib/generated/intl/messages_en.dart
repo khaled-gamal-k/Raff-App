@@ -23,7 +23,7 @@ class MessageLookup extends MessageLookupByLibrary {
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
     "app_description": MessageLookupByLibrary.simpleMessage(
-      "Everything you want to play and watch, in one place.",
+      "Everything you want to play and watch, in one shelf.",
     ),
     "app_name": MessageLookupByLibrary.simpleMessage("Raff"),
     "confirm_password": MessageLookupByLibrary.simpleMessage(

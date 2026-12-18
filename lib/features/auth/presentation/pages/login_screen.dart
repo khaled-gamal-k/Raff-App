@@ -114,7 +114,6 @@ class _LoginScreenState extends State<LoginScreen> {
                       //! Login Button
                       AppButton(label: context.l10n.login, onTap: _submitLogin),
 
-
                       _orRow(context),
 
                       //! Continue with Google Button
