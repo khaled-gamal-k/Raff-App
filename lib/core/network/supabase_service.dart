@@ -16,7 +16,10 @@ class SupabaseService {
     }
 
     if (user.identities?.isEmpty ?? false) {
-      throw const AuthException('User already registered', code: 'user_already_exists');
+      throw const AuthException(
+        'User already registered',
+        code: 'user_already_exists',
+      );
     }
   }
 

@@ -23,7 +23,8 @@ class ServerFailure extends ApiErrorHandler {
     if (error is PostgrestException) {
       return ServerFailure.fromPostgrestException(error);
     }
-    if (error is SocketException) return ServerFailure('No internet connection.');
+    if (error is SocketException)
+      return ServerFailure('No internet connection.');
     if (error is TimeoutException) {
       return ServerFailure('Request took too long. Try again.');
     }
@@ -35,28 +36,42 @@ class ServerFailure extends ApiErrorHandler {
       return ServerFailure('Couldn’t connect. Please check your internet.');
     }
     if (error is AuthWeakPasswordException) {
-      return ServerFailure('Password is too weak. Please choose a stronger one.');
+      return ServerFailure(
+        'Password is too weak. Please choose a stronger one.',
+      );
     }
 
     return switch (error.code) {
       'invalid_credentials' => ServerFailure('Incorrect email or password.'),
-      'email_not_confirmed' => ServerFailure('Please confirm your email first.'),
-      'user_already_exists' || 'email_exists' => ServerFailure('This email is already registered.'),
-      'weak_password' => ServerFailure('Password is too weak. Please choose a stronger one.'),
-      'same_password' => ServerFailure('New password must be different from the old one.'),
+      'email_not_confirmed' => ServerFailure(
+        'Please confirm your email first.',
+      ),
+      'user_already_exists' ||
+      'email_exists' => ServerFailure('This email is already registered.'),
+      'weak_password' => ServerFailure(
+        'Password is too weak. Please choose a stronger one.',
+      ),
+      'same_password' => ServerFailure(
+        'New password must be different from the old one.',
+      ),
       'user_not_found' => ServerFailure('No account found with this email.'),
       'signup_disabled' => ServerFailure('Sign up is currently disabled.'),
-      'over_request_rate_limit' || 'over_email_send_rate_limit' => ServerFailure(
-        'Too many attempts. Please wait a bit and try again.',
+      'over_request_rate_limit' || 'over_email_send_rate_limit' =>
+        ServerFailure('Too many attempts. Please wait a bit and try again.'),
+      'session_expired' || 'session_not_found' => ServerFailure(
+        'Your session has expired. Please log in again.',
       ),
-      'session_expired' ||
-      'session_not_found' => ServerFailure('Your session has expired. Please log in again.'),
-      'otp_expired' => ServerFailure('This link or code has expired. Please request a new one.'),
-      'validation_failed' ||
-      'email_address_invalid' => ServerFailure('Please check your email and password.'),
-      _ when error.message.toLowerCase().contains('invalid login credentials') => ServerFailure(
-        'Incorrect email or password.',
+      'otp_expired' => ServerFailure(
+        'This link or code has expired. Please request a new one.',
       ),
+      'validation_failed' || 'email_address_invalid' => ServerFailure(
+        'Please check your email and password.',
+      ),
+      _
+          when error.message.toLowerCase().contains(
+            'invalid login credentials',
+          ) =>
+        ServerFailure('Incorrect email or password.'),
       _ => ServerFailure('Authentication failed. Please try again.'),
     };
   }
@@ -64,11 +79,15 @@ class ServerFailure extends ApiErrorHandler {
   factory ServerFailure.fromPostgrestException(PostgrestException error) {
     return switch (error.code) {
       '23505' => ServerFailure('This item already exists.'),
-      '23503' => ServerFailure('This item is linked to something that doesn’t exist.'),
+      '23503' => ServerFailure(
+        'This item is linked to something that doesn’t exist.',
+      ),
       '23502' => ServerFailure('A required field is missing.'),
       '42501' => ServerFailure('You don’t have permission to do this.'),
       'PGRST116' => ServerFailure('We couldn’t find what you’re looking for.'),
-      'PGRST301' => ServerFailure('Your session has expired. Please log in again.'),
+      'PGRST301' => ServerFailure(
+        'Your session has expired. Please log in again.',
+      ),
       _ => ServerFailure('Something went wrong. Please try again.'),
     };
   }
@@ -88,12 +107,17 @@ class ServerFailure extends ApiErrorHandler {
           return ServerFailure.fromResponse(statusCode, data);
         }
 
-        return ServerFailure.fromResponse(statusCode, 'Something went wrong. Please try again.');
+        return ServerFailure.fromResponse(
+          statusCode,
+          'Something went wrong. Please try again.',
+        );
       }
 
       switch (error.type) {
         case .connectionTimeout:
-          return ServerFailure('Connection timed out. Please check your internet.');
+          return ServerFailure(
+            'Connection timed out. Please check your internet.',
+          );
         case .sendTimeout:
           return ServerFailure('Request took too long. Try again.');
         case .receiveTimeout:

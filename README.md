@@ -68,9 +68,9 @@ lib/
 ├── features/
 │   └── auth/
 │       ├── data/
-│       ├── cubit/
-│       └── ui/
+│       └── presentation/
 ├── generated/         # l10n
+├── l10n/
 └── main.dart
 ```
 

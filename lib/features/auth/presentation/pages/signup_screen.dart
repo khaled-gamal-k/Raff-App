@@ -12,6 +12,7 @@ import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/shared/widgets/app_button.dart';
 import '../../../../core/shared/widgets/gradient_bg.dart';
 import '../../../../core/shared/widgets/lang_cubit.dart';
+import '../../../../core/shared/widgets/loading_overlay.dart';
 import '../../../../core/theme/text_style.dart';
 import '../../../../core/utils/app_constants.dart';
 import '../cubit/auth_cubit.dart';
@@ -28,7 +29,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
   final TextEditingController _nameController = TextEditingController();
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
-  final TextEditingController _confirmPasswordController = TextEditingController();
+  final TextEditingController _confirmPasswordController =
+      TextEditingController();
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   AutovalidateMode _autoValidateMode = .disabled;
 
@@ -49,14 +51,16 @@ class _SignUpScreenState extends State<SignUpScreen> {
           state.whenOrNull(
             success: () => context.go(Routers.home),
             loggedIn: () => context.go(Routers.home),
-            failure: (error) => context.showSnackBar(message: error, isError: true),
+            failure: (error) =>
+                context.showSnackBar(message: error, isError: true),
           );
         },
         buildWhen: (previous, current) =>
-            previous.mapOrNull(loading: (_) => true) != current.mapOrNull(loading: (_) => true),
+            previous.mapOrNull(loading: (_) => true) !=
+            current.mapOrNull(loading: (_) => true),
         builder: (context, state) {
-          return ModalProgressHUD(
-            inAsyncCall: state.mapOrNull(loading: (_) => true) ?? false,
+          return LoadingOverlay(
+            isLoading: state.mapOrNull(loading: (_) => true) ?? false,
             child: GradientBG(
               child: SingleChildScrollView(
                 child: Form(
@@ -73,7 +77,10 @@ class _SignUpScreenState extends State<SignUpScreen> {
                       SvgPicture.asset(AppConstants.svgCovers, height: 130.h),
                       5.height,
 
-                      Text(context.l10n.create_your_account, style: AppTextStyles.headline36ExBold),
+                      Text(
+                        context.l10n.create_your_account,
+                        style: AppTextStyles.headline36ExBold,
+                      ),
                       Text(
                         context.l10n.app_description,
                         style: AppTextStyles.body15Muted,
@@ -187,7 +194,10 @@ class _SignUpScreenState extends State<SignUpScreen> {
       clipBehavior: .antiAlias,
       child: InkWell(
         onTap: _toggleLang,
-        child: Text(context.l10n.toggle_lang, style: AppTextStyles.body14Muted).paddingAll(15),
+        child: Text(
+          context.l10n.toggle_lang,
+          style: AppTextStyles.body14Muted,
+        ).paddingAll(15),
       ),
     ),
   );
@@ -196,7 +206,10 @@ class _SignUpScreenState extends State<SignUpScreen> {
     alignment: .centerEnd,
     child: TextButton(
       onPressed: _forgotPassword,
-      child: Text(context.l10n.forgot_password, style: AppTextStyles.body14Muted),
+      child: Text(
+        context.l10n.forgot_password,
+        style: AppTextStyles.body14Muted,
+      ),
     ),
   );
 

@@ -23,7 +23,10 @@ class AuthRepoImpl implements AuthRepo {
   bool isLoggedIn() => _supabaseService.isLoggedIn();
 
   @override
-  Future<Either<ApiErrorHandler, Unit>> login(String email, String password) async {
+  Future<Either<ApiErrorHandler, Unit>> login(
+    String email,
+    String password,
+  ) async {
     try {
       await _supabaseService.signIn(email, password);
       return const Right(unit);
@@ -43,7 +46,11 @@ class AuthRepoImpl implements AuthRepo {
   }
 
   @override
-  Future<Either<ApiErrorHandler, Unit>> register(String name, String email, String password) async {
+  Future<Either<ApiErrorHandler, Unit>> register(
+    String name,
+    String email,
+    String password,
+  ) async {
     try {
       await _supabaseService.signUp(name, email, password);
       return const Right(unit);

@@ -17,28 +17,34 @@ class AuthCubit extends Cubit<AuthState> {
   void login(String email, String password) async {
     emit(const AuthState.loading());
     final result = await _authRepo.login(email, password);
-    result.fold(
-      (failure) => emit(AuthState.failure(failure.message)),
-      (_) => emit(const AuthState.success()),
-    );
+    result.fold((failure) => emit(AuthState.failure(failure.message)), (
+      _,
+    ) async {
+      await PrefsService.setData(AppConstants.isLoggedIn, true);
+      emit(const AuthState.success());
+    });
   }
 
   void register(String name, String email, String password) async {
     emit(const AuthState.loading());
     final result = await _authRepo.register(name, email, password);
-    result.fold(
-      (failure) => emit(AuthState.failure(failure.message)),
-      (_) => emit(const AuthState.success()),
-    );
+    result.fold((failure) => emit(AuthState.failure(failure.message)), (
+      _,
+    ) async {
+      await PrefsService.setData(AppConstants.isLoggedIn, true);
+      emit(const AuthState.success());
+    });
   }
 
   void logout() async {
     emit(const AuthState.loading());
     final result = await _authRepo.logout();
-    result.fold(
-      (failure) => emit(AuthState.failure(failure.message)),
-      (_) => emit(const AuthState.success()),
-    );
+    result.fold((failure) => emit(AuthState.failure(failure.message)), (
+      _,
+    ) async {
+      await PrefsService.setData(AppConstants.isLoggedIn, false);
+      emit(const AuthState.success());
+    });
   }
 
   void forgotPassword(String email) async {

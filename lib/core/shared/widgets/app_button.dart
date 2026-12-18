@@ -6,7 +6,12 @@ import 'package:raff_app/core/theme/colors.dart';
 import 'package:raff_app/core/theme/text_style.dart';
 
 class AppButton extends StatelessWidget {
-  const AppButton({super.key, required this.label, required this.onTap, this.bgColor});
+  const AppButton({
+    super.key,
+    required this.label,
+    required this.onTap,
+    this.bgColor,
+  });
   final String label;
   final VoidCallback onTap;
   final Color? bgColor;

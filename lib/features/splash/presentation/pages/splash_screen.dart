@@ -32,7 +32,10 @@ class SplashScreen extends StatelessWidget {
             spacing: 10.h,
             children: [
               Text(context.l10n.app_name, style: AppTextStyles.display46ExBold),
-              Text(context.l10n.app_description, style: AppTextStyles.body15Muted),
+              Text(
+                context.l10n.app_description,
+                style: AppTextStyles.body15Muted,
+              ),
               100.height,
               SvgPicture.asset(AppConstants.splashLogo, fit: .cover),
               30.height,

@@ -39,7 +39,8 @@ class _AuthTextFieldState extends State<AuthTextField> {
       crossAxisAlignment: .start,
       spacing: 8,
       children: [
-        if (widget.label != null) Text(widget.label!, style: AppTextStyles.label14SemiBold),
+        if (widget.label != null)
+          Text(widget.label!, style: AppTextStyles.label14SemiBold),
         TextFormField(
           controller: widget.controller,
           validator: widget.validator,
@@ -54,7 +55,9 @@ class _AuthTextFieldState extends State<AuthTextField> {
             suffixIcon: widget.isPassword
                 ? IconButton(
                     // tooltip: _obscure ? 'Show password' : 'Hide password',
-                    icon: Icon(_obscure ? Icons.visibility : Icons.visibility_off),
+                    icon: Icon(
+                      _obscure ? Icons.visibility : Icons.visibility_off,
+                    ),
                     onPressed: _toggleObscure,
                   ).paddingSym(h: 10)
                 : null,
