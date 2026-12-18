@@ -18,6 +18,9 @@ class AppRouter {
       final location = state.matchedLocation;
       final isLoggedIn = PrefsService.getBool(AppConstants.isLoggedIn) ?? false;
       final isAuthRoute = [Routers.login, Routers.register].contains(location);
+      final isSplashRoute = location == Routers.splash;
+
+      if (isSplashRoute) return null;
 
       if (!isLoggedIn && !isAuthRoute) {
         return Routers.login;
@@ -39,13 +42,17 @@ class AppRouter {
       ),
       GoRoute(
         path: Routers.login,
-        builder: (_, _) =>
-            BlocProvider(create: (_) => getIt<AuthCubit>(), child: const LoginScreen()),
+        builder: (_, _) => BlocProvider(
+          create: (_) => getIt<AuthCubit>(),
+          child: const LoginScreen(),
+        ),
       ),
       GoRoute(
         path: Routers.register,
-        builder: (_, _) =>
-            BlocProvider(create: (_) => getIt<AuthCubit>(), child: const SignUpScreen()),
+        builder: (_, _) => BlocProvider(
+          create: (_) => getIt<AuthCubit>(),
+          child: const SignUpScreen(),
+        ),
       ),
       GoRoute(path: Routers.home, builder: (_, _) => const HomeScreen()),
     ],

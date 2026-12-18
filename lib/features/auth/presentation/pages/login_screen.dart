@@ -12,6 +12,7 @@ import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/shared/widgets/app_button.dart';
 import '../../../../core/shared/widgets/gradient_bg.dart';
 import '../../../../core/shared/widgets/lang_cubit.dart';
+import '../../../../core/shared/widgets/loading_overlay.dart';
 import '../../../../core/theme/text_style.dart';
 import '../../../../core/utils/app_constants.dart';
 import '../cubit/auth_cubit.dart';
@@ -47,14 +48,16 @@ class _LoginScreenState extends State<LoginScreen> {
           state.whenOrNull(
             success: () => context.go(Routers.home),
             loggedIn: () => context.go(Routers.home),
-            failure: (error) => context.showSnackBar(message: error, isError: true),
+            failure: (error) =>
+                context.showSnackBar(message: error, isError: true),
           );
         },
         buildWhen: (previous, current) =>
-            previous.mapOrNull(loading: (_) => true) != current.mapOrNull(loading: (_) => true),
+            previous.mapOrNull(loading: (_) => true) !=
+            current.mapOrNull(loading: (_) => true),
         builder: (context, state) {
-          return ModalProgressHUD(
-            inAsyncCall: state.mapOrNull(loading: (_) => true) ?? false,
+          return LoadingOverlay(
+            isLoading: state.mapOrNull(loading: (_) => true) ?? false,
             child: GradientBG(
               child: SingleChildScrollView(
                 child: Form(
@@ -70,7 +73,10 @@ class _LoginScreenState extends State<LoginScreen> {
                       //! App Logo & Description
                       SvgPicture.asset(AppConstants.svgCovers),
 
-                      Text(context.l10n.app_name, style: AppTextStyles.headline36ExBold),
+                      Text(
+                        context.l10n.app_name,
+                        style: AppTextStyles.headline36ExBold,
+                      ),
                       Text(
                         context.l10n.app_description,
                         style: AppTextStyles.body15Muted,
@@ -131,7 +137,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
                       _goToSignUp(context),
                     ],
-                  ).paddingSym(h: 20),
+                  ).paddingSym(h: 20.w),
                 ),
               ),
             ),
@@ -147,7 +153,10 @@ class _LoginScreenState extends State<LoginScreen> {
       clipBehavior: .antiAlias,
       child: InkWell(
         onTap: _toggleLang,
-        child: Text(context.l10n.toggle_lang, style: AppTextStyles.body14Muted).paddingAll(15),
+        child: Text(
+          context.l10n.toggle_lang,
+          style: AppTextStyles.body14Muted,
+        ).paddingAll(15),
       ),
     ),
   );
@@ -156,7 +165,10 @@ class _LoginScreenState extends State<LoginScreen> {
     alignment: .centerEnd,
     child: TextButton(
       onPressed: _forgotPassword,
-      child: Text(context.l10n.forgot_password, style: AppTextStyles.body14Muted),
+      child: Text(
+        context.l10n.forgot_password,
+        style: AppTextStyles.body14Muted,
+      ),
     ),
   );
 
@@ -176,7 +188,10 @@ class _LoginScreenState extends State<LoginScreen> {
       Text(context.l10n.new_here, style: AppTextStyles.body14Muted),
       TextButton(
         onPressed: () => context.go(Routers.register),
-        child: Text(context.l10n.create_account, style: AppTextStyles.link14Bold),
+        child: Text(
+          context.l10n.create_account,
+          style: AppTextStyles.link14Bold,
+        ),
       ),
     ],
   );

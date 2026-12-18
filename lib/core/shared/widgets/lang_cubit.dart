@@ -15,11 +15,13 @@ class LanguageCubit extends Cubit<Locale> {
     if (saved != null) return _toLocale(saved);
 
     // First launch: follow the phone if it's in Arabic, otherwise English.
-    final deviceIsArabic = PlatformDispatcher.instance.locale.languageCode == 'ar';
+    final deviceIsArabic =
+        PlatformDispatcher.instance.locale.languageCode == 'ar';
     return _toLocale(deviceIsArabic ? arabic : english);
   }
 
-  static Locale _toLocale(int value) => value == arabic ? const Locale('ar') : const Locale('en');
+  static Locale _toLocale(int value) =>
+      value == arabic ? const Locale('ar') : const Locale('en');
 
   bool get isArabic => state.languageCode == 'ar';
 

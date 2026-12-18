@@ -12,6 +12,7 @@ abstract class AppColors {
   static const Color surface = Color(0xFF1C1926);
   static const Color border = Color(0xFF453B66);
   static const Color divider = Color(0xFF342D4C);
+  static const Color overLay = Color(0xFF0F081C);
 
   // Text
   static const Color textPrimary = Color(0xFFF5F2FC);
