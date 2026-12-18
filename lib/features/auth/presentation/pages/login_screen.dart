@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:modal_progress_hud_nsn/modal_progress_hud_nsn.dart';
 import 'package:raff_app/core/routers/routers_constants.dart';
@@ -10,6 +11,7 @@ import '../../../../core/extensions/widgets_extensions.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/shared/widgets/app_button.dart';
 import '../../../../core/shared/widgets/gradient_bg.dart';
+import '../../../../core/shared/widgets/lang_cubit.dart';
 import '../../../../core/theme/text_style.dart';
 import '../../../../core/utils/app_constants.dart';
 import '../cubit/auth_cubit.dart';
@@ -59,6 +61,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   key: _formKey,
                   autovalidateMode: _autoValidateMode,
                   child: Column(
+                    spacing: 5.h,
                     crossAxisAlignment: .center,
                     children: [
                       //! Toggle Language Card
@@ -66,11 +69,10 @@ class _LoginScreenState extends State<LoginScreen> {
 
                       //! App Logo & Description
                       SvgPicture.asset(AppConstants.svgCovers),
-                      10.height,
 
                       Text(context.l10n.app_name, style: AppTextStyles.headline36ExBold),
                       Text(context.l10n.app_description, style: AppTextStyles.body15Muted),
-                      10.height,
+                      5.height,
 
                       //! Email TextField
                       AuthTextField(
@@ -90,7 +92,6 @@ class _LoginScreenState extends State<LoginScreen> {
                           return null;
                         },
                       ),
-                      10.height,
 
                       //! Password TextField
                       AuthTextField(
@@ -107,17 +108,14 @@ class _LoginScreenState extends State<LoginScreen> {
                           return null;
                         },
                       ),
-                      5.height,
 
                       _forgotPasswordButton(context),
-                      5.height,
 
                       //! Login Button
                       AppButton(label: context.l10n.login, onTap: _submitLogin),
-                      8.height,
+
 
                       _orRow(context),
-                      8.height,
 
                       //! Continue with Google Button
                       // TODO: hide or disable until Google sign-in is built.
@@ -126,7 +124,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         bgColor: AppColors.surface,
                         onTap: () {},
                       ),
-                      10.height,
+                      5.height,
 
                       _goToSignUp(context),
                     ],
@@ -180,7 +178,7 @@ class _LoginScreenState extends State<LoginScreen> {
     ],
   );
 
-  void _toggleLang() {}
+  void _toggleLang() async => await context.read<LanguageCubit>().toggle();
 
   void _forgotPassword() {}
 

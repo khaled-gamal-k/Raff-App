@@ -7,6 +7,7 @@ import '../../features/auth/data/repos/auth_repo_impl.dart';
 import '../../features/auth/presentation/cubit/auth_cubit.dart';
 import '../network/dio_factory.dart';
 import '../network/supabase_service.dart';
+import '../shared/widgets/lang_cubit.dart';
 
 final getIt = GetIt.instance;
 
@@ -27,5 +28,6 @@ void _setupRepos() {
 }
 
 void _setupCubits() {
+  getIt.registerFactory<LanguageCubit>(() => LanguageCubit());
   getIt.registerFactory<AuthCubit>(() => AuthCubit(getIt()));
 }

@@ -20,6 +20,7 @@ abstract class AppColors {
   // Status
   static const Color rating = Color(0xFFFFC107);
   static const Color error = Color(0xFFFFB4AB);
+  static const Color success = Color(0xFF7DDB9B);
 
   static const primaryGradient = LinearGradient(
     begin: Alignment.topLeft,
