@@ -16,10 +16,7 @@ class SupabaseService {
     }
 
     if (user.identities?.isEmpty ?? false) {
-      throw const AuthException(
-        'User already registered',
-        code: 'user_already_exists',
-      );
+      throw const AuthException('User already registered', code: 'user_already_exists');
     }
   }
 
@@ -33,5 +30,14 @@ class SupabaseService {
   Future<void> resetPassword(String email) async {
     // TODO: add redirectTo once deep links are set up.
     await _client.auth.resetPasswordForEmail(email);
+  }
+
+  Future<List<Map<String, dynamic>>?> getCategories() async {
+    final user = _client.auth.currentUser;
+    if (user == null) return [];
+
+    final response = await _client.from('category_counts').select();
+
+    return response as List<Map<String, dynamic>>?;
   }
 }

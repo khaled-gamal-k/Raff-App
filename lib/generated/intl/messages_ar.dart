@@ -70,5 +70,6 @@ class MessageLookup extends MessageLookupByLibrary {
       "جهّز رفّك في دقيقة.",
     ),
     "toggle_lang": MessageLookupByLibrary.simpleMessage("English"),
+    "welcome_back": MessageLookupByLibrary.simpleMessage("مرحباً بعودتك!"),
   };
 }

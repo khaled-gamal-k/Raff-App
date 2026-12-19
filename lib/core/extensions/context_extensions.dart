@@ -18,6 +18,7 @@ extension ContextExtensions on BuildContext {
 
   // Localization
   S get l10n => S.of(this);
+  Locale get locale => Localizations.localeOf(this);
 
   // Navigation
   void pop() => GoRouter.of(this).pop();

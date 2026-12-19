@@ -72,5 +72,6 @@ class MessageLookup extends MessageLookupByLibrary {
       "Set up your Raff in a minute.",
     ),
     "toggle_lang": MessageLookupByLibrary.simpleMessage("عربى"),
+    "welcome_back": MessageLookupByLibrary.simpleMessage("Welcome back!"),
   };
 }

@@ -264,6 +264,16 @@ class S {
   String get or {
     return Intl.message('or', name: 'or', desc: '', args: []);
   }
+
+  /// `Welcome back!`
+  String get welcome_back {
+    return Intl.message(
+      'Welcome back!',
+      name: 'welcome_back',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {
