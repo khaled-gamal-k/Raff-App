@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../features/auth/presentation/cubit/auth_cubit.dart';
 import '../../features/auth/presentation/pages/login_screen.dart';
 import '../../features/auth/presentation/pages/signup_screen.dart';
+import '../../features/home/presentation/cubit/category_cubit.dart';
 import '../../features/home/presentation/pages/home_screen.dart';
 import '../../features/splash/presentation/pages/splash_screen.dart';
 import '../services/get_it_service.dart';
@@ -42,19 +43,21 @@ class AppRouter {
       ),
       GoRoute(
         path: Routers.login,
-        builder: (_, _) => BlocProvider(
-          create: (_) => getIt<AuthCubit>(),
-          child: const LoginScreen(),
-        ),
+        builder: (_, _) =>
+            BlocProvider(create: (_) => getIt<AuthCubit>(), child: const LoginScreen()),
       ),
       GoRoute(
         path: Routers.register,
+        builder: (_, _) =>
+            BlocProvider(create: (_) => getIt<AuthCubit>(), child: const SignUpScreen()),
+      ),
+      GoRoute(
+        path: Routers.home,
         builder: (_, _) => BlocProvider(
-          create: (_) => getIt<AuthCubit>(),
-          child: const SignUpScreen(),
+          create: (_) => getIt<CategoryCubit>()..fetchCategories(),
+          child: const HomeScreen(),
         ),
       ),
-      GoRoute(path: Routers.home, builder: (_, _) => const HomeScreen()),
     ],
   );
 }
