@@ -6,6 +6,7 @@ import 'package:raff_app/core/shared/widgets/gradient_bg.dart';
 import 'package:raff_app/features/home/presentation/widgets/category_card.dart';
 
 import '../../../../core/extensions/context_extensions.dart';
+import '../../../../core/shared/widgets/app_error_widget.dart';
 import '../../../../core/theme/text_style.dart';
 import '../cubit/category_cubit.dart';
 
@@ -18,7 +19,10 @@ class HomeScreen extends StatelessWidget {
       body: BlocBuilder<CategoryCubit, CategoryState>(
         builder: (context, state) => state.maybeWhen(
           loading: () => const Center(child: CircularProgressIndicator()),
-          error: (message) => Center(child: Text(message)),
+          error: (message) => AppErrorWidget(
+            message: message,
+            onRetry: () => context.read<CategoryCubit>().fetchCategories(),
+          ),
           loaded: (categories) => GradientBG(
             child: CustomScrollView(
               slivers: [
