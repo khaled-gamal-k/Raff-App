@@ -34,10 +34,10 @@ class RaffApp extends StatelessWidget {
       splitScreenMode: true,
       ensureScreenSize: true,
       builder: (context, _) => BlocBuilder<LanguageCubit, Locale>(
-        builder: (context, state) => MaterialApp.router(
+        builder: (context, locale) => MaterialApp.router(
           debugShowCheckedModeBanner: false,
           title: 'RAFF APP',
-          locale: state,
+          locale: locale,
           themeMode: .dark,
           localizationsDelegates: [
             S.delegate,
