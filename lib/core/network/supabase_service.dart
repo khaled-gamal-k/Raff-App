@@ -2,6 +2,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 class SupabaseService {
   final SupabaseClient _client = Supabase.instance.client;
+  String? get _currentUserId => _client.auth.currentUser?.id;
 
   Future<void> signUp(String name, String email, String password) async {
     final response = await _client.auth.signUp(
@@ -16,7 +17,10 @@ class SupabaseService {
     }
 
     if (user.identities?.isEmpty ?? false) {
-      throw const AuthException('User already registered', code: 'user_already_exists');
+      throw const AuthException(
+        'User already registered',
+        code: 'user_already_exists',
+      );
     }
   }
 

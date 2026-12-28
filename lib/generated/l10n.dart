@@ -70,9 +70,9 @@ class S {
     );
   }
 
-  /// `عربى`
+  /// `عربي`
   String get toggle_lang {
-    return Intl.message('عربى', name: 'toggle_lang', desc: '', args: []);
+    return Intl.message('عربي', name: 'toggle_lang', desc: '', args: []);
   }
 
   /// `Email`
@@ -100,11 +100,6 @@ class S {
     );
   }
 
-  /// `your name`
-  String get name_example {
-    return Intl.message('your name', name: 'name_example', desc: '', args: []);
-  }
-
   /// `name@example.com`
   String get email_example {
     return Intl.message(
@@ -115,14 +110,9 @@ class S {
     );
   }
 
-  /// `Passwords do not match`
-  String get passwords_do_not_match_error {
-    return Intl.message(
-      'Passwords do not match',
-      name: 'passwords_do_not_match_error',
-      desc: '',
-      args: [],
-    );
+  /// `your name`
+  String get name_example {
+    return Intl.message('your name', name: 'name_example', desc: '', args: []);
   }
 
   /// `********`
@@ -185,24 +175,24 @@ class S {
     );
   }
 
-  /// `Continue with Google`
-  String get continue_with_google {
+  /// `Passwords do not match`
+  String get passwords_do_not_match_error {
     return Intl.message(
-      'Continue with Google',
-      name: 'continue_with_google',
+      'Passwords do not match',
+      name: 'passwords_do_not_match_error',
       desc: '',
       args: [],
     );
   }
 
-  /// `Already have an account?`
-  String get have_account {
-    return Intl.message(
-      'Already have an account?',
-      name: 'have_account',
-      desc: '',
-      args: [],
-    );
+  /// `Log in`
+  String get login {
+    return Intl.message('Log in', name: 'login', desc: '', args: []);
+  }
+
+  /// `Sign up`
+  String get sign_up {
+    return Intl.message('Sign up', name: 'sign_up', desc: '', args: []);
   }
 
   /// `Create an account`
@@ -235,19 +225,29 @@ class S {
     );
   }
 
+  /// `Welcome back!`
+  String get welcome_back {
+    return Intl.message(
+      'Welcome back!',
+      name: 'welcome_back',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `New here?`
   String get new_here {
     return Intl.message('New here?', name: 'new_here', desc: '', args: []);
   }
 
-  /// `Sign up`
-  String get sign_up {
-    return Intl.message('Sign up', name: 'sign_up', desc: '', args: []);
-  }
-
-  /// `Log in`
-  String get login {
-    return Intl.message('Log in', name: 'login', desc: '', args: []);
+  /// `Already have an account?`
+  String get have_account {
+    return Intl.message(
+      'Already have an account?',
+      name: 'have_account',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Forgot Password?`
@@ -260,18 +260,144 @@ class S {
     );
   }
 
+  /// `Continue with Google`
+  String get continue_with_google {
+    return Intl.message(
+      'Continue with Google',
+      name: 'continue_with_google',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `or`
   String get or {
     return Intl.message('or', name: 'or', desc: '', args: []);
   }
 
-  /// `Welcome back!`
-  String get welcome_back {
+  /// `Backlog`
+  String get game_status_backlog {
     return Intl.message(
-      'Welcome back!',
-      name: 'welcome_back',
+      'Backlog',
+      name: 'game_status_backlog',
       desc: '',
       args: [],
+    );
+  }
+
+  /// `Playing`
+  String get game_status_playing {
+    return Intl.message(
+      'Playing',
+      name: 'game_status_playing',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Played`
+  String get game_status_played {
+    return Intl.message(
+      'Played',
+      name: 'game_status_played',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Dropped`
+  String get game_status_dropped {
+    return Intl.message(
+      'Dropped',
+      name: 'game_status_dropped',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Backlog`
+  String get movie_status_backlog {
+    return Intl.message(
+      'Backlog',
+      name: 'movie_status_backlog',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Watching`
+  String get movie_status_watching {
+    return Intl.message(
+      'Watching',
+      name: 'movie_status_watching',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Watched`
+  String get movie_status_watched {
+    return Intl.message(
+      'Watched',
+      name: 'movie_status_watched',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Dropped`
+  String get movie_status_dropped {
+    return Intl.message(
+      'Dropped',
+      name: 'movie_status_dropped',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Games`
+  String get category_games {
+    return Intl.message('Games', name: 'category_games', desc: '', args: []);
+  }
+
+  /// `Movies`
+  String get category_movies {
+    return Intl.message('Movies', name: 'category_movies', desc: '', args: []);
+  }
+
+  /// `Anime`
+  String get category_anime {
+    return Intl.message('Anime', name: 'category_anime', desc: '', args: []);
+  }
+
+  /// `Up next`
+  String get up_next {
+    return Intl.message('Up next', name: 'up_next', desc: '', args: []);
+  }
+
+  /// `{count, plural, =0{No games} =1{1 game} other{{count} games}}`
+  String games_count(int count) {
+    return Intl.plural(
+      count,
+      zero: 'No games',
+      one: '1 game',
+      other: '$count games',
+      name: 'games_count',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `{count, plural, =0{No movies} =1{1 movie} other{{count} movies}}`
+  String movies_count(int count) {
+    return Intl.plural(
+      count,
+      zero: 'No movies',
+      one: '1 movie',
+      other: '$count movies',
+      name: 'movies_count',
+      desc: '',
+      args: [count],
     );
   }
 }

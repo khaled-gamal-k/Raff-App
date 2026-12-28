@@ -25,7 +25,10 @@ class AppErrorWidget extends StatelessWidget {
         decoration: BoxDecoration(
           color: context.colors.surface,
           borderRadius: .circular(20.r),
-          border: .all(color: context.colors.outline.withValues(alpha: 0.1), width: 1.w),
+          border: .all(
+            color: context.colors.outline.withValues(alpha: 0.1),
+            width: 1.w,
+          ),
           boxShadow: [
             BoxShadow(
               color: context.colors.shadow.withValues(alpha: 0.05),
@@ -80,8 +83,13 @@ class AppErrorWidget extends StatelessWidget {
                   style: ElevatedButton.styleFrom(
                     backgroundColor: context.colors.primary,
                     foregroundColor: context.colors.onPrimary,
-                    padding: EdgeInsets.symmetric(horizontal: 32.w, vertical: 16.h),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.r)),
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 32.w,
+                      vertical: 16.h,
+                    ),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12.r),
+                    ),
                     elevation: 0,
                   ),
                   child: Row(
@@ -91,7 +99,10 @@ class AppErrorWidget extends StatelessWidget {
                       12.width,
                       Text(
                         'Try Again',
-                        style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.w600),
+                        style: TextStyle(
+                          fontSize: 16.sp,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
                     ],
                   ),

@@ -1,29 +1,56 @@
 {
   "app_name": "Raff",
   "app_description": "Everything you want to play and watch, in one shelf.",
-  "toggle_lang": "عربى",
+  "toggle_lang": "عربي",
+
   "email": "Email",
   "password": "Password",
   "name": "Name",
   "confirm_password": "Confirm Password",
-  "name_example": "your name",
   "email_example": "name@example.com",
-  "passwords_do_not_match_error": "Passwords do not match",
+  "name_example": "your name",
   "password_example": "********",
+
   "empty_email_error": "Please enter your email",
   "invalid_email_error": "Please enter a valid email",
   "empty_name_error": "Please enter your name",
   "empty_password_error": "Please enter your password",
   "short_password_error": "Password must be at least 8 characters",
-  "continue_with_google": "Continue with Google",
-  "have_account": "Already have an account?",
+  "passwords_do_not_match_error": "Passwords do not match",
+
+  "login": "Log in",
+  "sign_up": "Sign up",
   "create_account": "Create an account",
   "create_your_account": "Create your account",
   "signup_description": "Set up your Raff in a minute.",
+  "welcome_back": "Welcome back!",
   "new_here": "New here?",
-  "sign_up": "Sign up",
-  "login": "Log in",
+  "have_account": "Already have an account?",
   "forgot_password": "Forgot Password?",
+  "continue_with_google": "Continue with Google",
   "or": "or",
-  "welcome_back": "Welcome back!"
+
+  "game_status_backlog": "Backlog",
+  "game_status_playing": "Playing",
+  "game_status_played": "Played",
+  "game_status_dropped": "Dropped",
+
+  "movie_status_backlog": "Backlog",
+  "movie_status_watching": "Watching",
+  "movie_status_watched": "Watched",
+  "movie_status_dropped": "Dropped",
+
+  "category_games": "Games",
+  "category_movies": "Movies",
+  "category_anime": "Anime",
+
+  "up_next":"Up next",
+  "games_count": "{count, plural, =0{No games} =1{1 game} other{{count} games}}",
+  "@games_count": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "movies_count": "{count, plural, =0{No movies} =1{1 movie} other{{count} movies}}",
+  "@movies_count": {
+    "placeholders": { "count": { "type": "int" } }
+  }
 }

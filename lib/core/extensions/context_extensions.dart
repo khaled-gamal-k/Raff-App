@@ -20,12 +20,6 @@ extension ContextExtensions on BuildContext {
   S get l10n => S.of(this);
   Locale get locale => Localizations.localeOf(this);
 
-  // Navigation
-  void pop() => GoRouter.of(this).pop();
-  void go(String route) => GoRouter.of(this).go(route);
-  void push(String route) => GoRouter.of(this).push(route);
-  void pushReplacement(String route) =>
-      GoRouter.of(this).pushReplacement(route);
 
   // SnackBar
   void showSnackBar({required String message, bool isError = true}) {
@@ -49,13 +43,8 @@ extension ContextExtensions on BuildContext {
           content: Row(
             spacing: 12,
             children: [
-              Icon(
-                isError ? Icons.error_outline : Icons.check_circle_outline,
-                color: color,
-              ),
-              Expanded(
-                child: Text(message, style: AppTextStyles.label14SemiBold),
-              ),
+              Icon(isError ? Icons.error_outline : Icons.check_circle_outline, color: color),
+              Expanded(child: Text(message, style: AppTextStyles.label14SemiBold)),
             ],
           ),
         ),

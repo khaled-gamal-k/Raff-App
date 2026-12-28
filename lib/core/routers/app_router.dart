@@ -1,11 +1,12 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/Items/presentation/screens/my_items_screen.dart';
 import '../../features/auth/presentation/cubit/auth_cubit.dart';
-import '../../features/auth/presentation/pages/login_screen.dart';
-import '../../features/auth/presentation/pages/signup_screen.dart';
+import '../../features/auth/presentation/screens/login_screen.dart';
+import '../../features/auth/presentation/screens/signup_screen.dart';
 import '../../features/home/presentation/cubit/category_cubit.dart';
-import '../../features/home/presentation/pages/home_screen.dart';
+import '../../features/home/presentation/screens/home_screen.dart';
 import '../../features/splash/presentation/pages/splash_screen.dart';
 import '../services/get_it_service.dart';
 import 'routers_constants.dart';
@@ -57,6 +58,27 @@ class AppRouter {
           create: (_) => getIt<CategoryCubit>()..fetchCategories(),
           child: const HomeScreen(),
         ),
+      ),
+      GoRoute(
+        path: Routers.movies,
+        builder: (_, state) {
+          final categoryID = state.extra as String;
+          return MyItemsScreen(itemType: .movies, categoryID: categoryID);
+        },
+      ),
+      GoRoute(
+        path: Routers.games,
+        builder: (_, state) {
+          final categoryID = state.extra as String;
+          return MyItemsScreen(itemType: .games, categoryID: categoryID);
+        },
+      ),
+      GoRoute(
+        path: Routers.anime,
+        builder: (_, state) {
+          final categoryID = state.extra as String;
+          return MyItemsScreen(itemType: .anime, categoryID: categoryID);
+        },
       ),
     ],
   );

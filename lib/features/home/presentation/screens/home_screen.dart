@@ -31,8 +31,8 @@ class HomeScreen extends StatelessWidget {
                   itemCount: categories.length,
                   itemBuilder: (ctx, idx) =>
                       CategoryCard(category: categories[idx])
-                          .paddingSym(h: 13.w)
-                          .paddingBottom(5.h),
+                          .paddingSym(h: 13)
+                          .paddingBottom(5),
                 ),
               ],
             ),
@@ -40,7 +40,10 @@ class HomeScreen extends StatelessWidget {
           orElse: () => const SizedBox.shrink(),
         ),
       ),
-      floatingActionButton: FloatingActionButton(onPressed: () {}, child: const Icon(Icons.add)),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {},
+        child: const Icon(Icons.add),
+      ),
     );
   }
 
@@ -60,11 +63,14 @@ class HomeScreen extends StatelessWidget {
         IconButton(
           onPressed: () {
             //! Navigate to profile screen
-            context.showSnackBar(message: 'Navigate to profile screen', isError: false);
+            context.showSnackBar(
+              message: 'Navigate to profile screen',
+              isError: false,
+            );
           },
           icon: Icon(Icons.person, size: 35.sp),
         ),
       ],
-    ).paddingSym(h: 13.w, v: 5.h),
+    ).paddingSym(h: 13, v: 5),
   );
 }

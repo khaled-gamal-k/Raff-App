@@ -23,8 +23,9 @@ class ServerFailure extends ApiErrorHandler {
     if (error is PostgrestException) {
       return ServerFailure.fromPostgrestException(error);
     }
-    if (error is SocketException)
+    if (error is SocketException) {
       return ServerFailure('No internet connection.');
+    }
     if (error is TimeoutException) {
       return ServerFailure('Request took too long. Try again.');
     }

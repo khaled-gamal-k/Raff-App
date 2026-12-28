@@ -20,12 +20,21 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'en';
 
+  static String m0(count) =>
+      "${Intl.plural(count, zero: 'No games', one: '1 game', other: '${count} games')}";
+
+  static String m1(count) =>
+      "${Intl.plural(count, zero: 'No movies', one: '1 movie', other: '${count} movies')}";
+
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
     "app_description": MessageLookupByLibrary.simpleMessage(
       "Everything you want to play and watch, in one shelf.",
     ),
     "app_name": MessageLookupByLibrary.simpleMessage("Raff"),
+    "category_anime": MessageLookupByLibrary.simpleMessage("Anime"),
+    "category_games": MessageLookupByLibrary.simpleMessage("Games"),
+    "category_movies": MessageLookupByLibrary.simpleMessage("Movies"),
     "confirm_password": MessageLookupByLibrary.simpleMessage(
       "Confirm Password",
     ),
@@ -48,6 +57,11 @@ class MessageLookup extends MessageLookupByLibrary {
       "Please enter your password",
     ),
     "forgot_password": MessageLookupByLibrary.simpleMessage("Forgot Password?"),
+    "game_status_backlog": MessageLookupByLibrary.simpleMessage("Backlog"),
+    "game_status_dropped": MessageLookupByLibrary.simpleMessage("Dropped"),
+    "game_status_played": MessageLookupByLibrary.simpleMessage("Played"),
+    "game_status_playing": MessageLookupByLibrary.simpleMessage("Playing"),
+    "games_count": m0,
     "have_account": MessageLookupByLibrary.simpleMessage(
       "Already have an account?",
     ),
@@ -55,6 +69,11 @@ class MessageLookup extends MessageLookupByLibrary {
       "Please enter a valid email",
     ),
     "login": MessageLookupByLibrary.simpleMessage("Log in"),
+    "movie_status_backlog": MessageLookupByLibrary.simpleMessage("Backlog"),
+    "movie_status_dropped": MessageLookupByLibrary.simpleMessage("Dropped"),
+    "movie_status_watched": MessageLookupByLibrary.simpleMessage("Watched"),
+    "movie_status_watching": MessageLookupByLibrary.simpleMessage("Watching"),
+    "movies_count": m1,
     "name": MessageLookupByLibrary.simpleMessage("Name"),
     "name_example": MessageLookupByLibrary.simpleMessage("your name"),
     "new_here": MessageLookupByLibrary.simpleMessage("New here?"),
@@ -71,7 +90,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "signup_description": MessageLookupByLibrary.simpleMessage(
       "Set up your Raff in a minute.",
     ),
-    "toggle_lang": MessageLookupByLibrary.simpleMessage("عربى"),
+    "toggle_lang": MessageLookupByLibrary.simpleMessage("عربي"),
+    "up_next": MessageLookupByLibrary.simpleMessage("Up next"),
     "welcome_back": MessageLookupByLibrary.simpleMessage("Welcome back!"),
   };
 }

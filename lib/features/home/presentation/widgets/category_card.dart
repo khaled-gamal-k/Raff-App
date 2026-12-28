@@ -1,10 +1,12 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 import 'package:raff_app/core/extensions/widgets_extensions.dart';
 
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/utils/app_constants.dart';
+import '../../../../core/utils/helper.dart';
 import '../../data/models/category.dart';
 import 'card_overlay.dart';
 
@@ -29,9 +31,11 @@ class CategoryCard extends StatelessWidget {
         borderRadius: .circular(22.r),
       ),
       child: CardOverlay(category: category),
-    ).onTap(() {
-      //! Navigate to category details screen
-      context.showSnackBar(message: 'Navigate to category details screen', isError: false);
-    });
+    ).onTap(
+      () => context.push(
+        Helper.categoryPageRouteHelper(category?.categoryName ?? ""),
+        extra: category?.categoryId ?? "",
+      ),
+    );
   }
 }

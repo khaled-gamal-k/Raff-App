@@ -1,7 +1,8 @@
 {
   "app_name": "رف",
-  "app_description": "كل ما تريد لعبه ومشاهدته، علي رف واحد.",
+  "app_description": "كل ما تريد لعبه ومشاهدته، على رف واحد.",
   "toggle_lang": "English",
+
   "email": "البريد الإلكتروني",
   "password": "كلمة المرور",
   "name": "الاسم",
@@ -9,21 +10,41 @@
   "email_example": "name@example.com",
   "name_example": "اسمك",
   "password_example": "********",
+
   "empty_email_error": "يرجى إدخال بريدك الإلكتروني",
   "invalid_email_error": "يرجى إدخال بريد إلكتروني صحيح",
   "empty_name_error": "يرجى إدخال اسمك",
   "empty_password_error": "يرجى إدخال كلمة المرور",
   "short_password_error": "يجب أن تكون كلمة المرور مكونة من 8 أحرف على الأقل",
   "passwords_do_not_match_error": "كلمات المرور غير متطابقة",
-  "continue_with_google": "متابعة مع جوجل",
-  "have_account": "هل لديك حساب بالفعل؟",
+
+  "login": "تسجيل الدخول",
+  "sign_up": "التسجيل",
   "create_account": "إنشاء حساب",
   "create_your_account": "أنشئ حسابك",
   "signup_description": "جهّز رفّك في دقيقة.",
+  "welcome_back": "مرحباً بعودتك!",
   "new_here": "هل أنت جديد هنا؟",
-  "sign_up": "التسجيل",
-  "login": "تسجيل الدخول",
+  "have_account": "هل لديك حساب بالفعل؟",
   "forgot_password": "نسيت كلمة المرور؟",
+  "continue_with_google": "متابعة مع جوجل",
   "or": "أو",
-  "welcome_back": "مرحباً بعودتك!"
+
+  "game_status_backlog": "لم ألعبها",
+  "game_status_playing": "ألعبها الآن",
+  "game_status_played": "لعبتها",
+  "game_status_dropped": "تركتها",
+
+  "movie_status_backlog": "لم أشاهده",
+  "movie_status_watching": "أشاهده الآن",
+  "movie_status_watched": "شاهدته",
+  "movie_status_dropped": "تركته",
+
+  "category_games": "الألعاب",
+  "category_movies": "الأفلام",
+  "category_anime": "الأنمي",
+
+  "up_next":"التالي",
+  "games_count": "{count, plural, =0{لا توجد ألعاب} =1{لعبة واحدة} =2{لعبتان} few{{count} ألعاب} many{{count} لعبة} other{{count} لعبة}}",
+  "movies_count": "{count, plural, =0{لا توجد أفلام} =1{فيلم واحد} =2{فيلمان} few{{count} أفلام} many{{count} فيلمًا} other{{count} فيلم}}"
 }

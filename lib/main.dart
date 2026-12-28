@@ -20,7 +20,12 @@ Future<void> main() async {
   final supabaseURL = dotenv.get('SUPABASE_URL');
   final supabaseKey = dotenv.get('SUPABASE_ANON_KEY');
   await Supabase.initialize(url: supabaseURL, publishableKey: supabaseKey);
-  runApp(BlocProvider(create: (context) => getIt<LanguageCubit>(), child: const RaffApp()));
+  runApp(
+    BlocProvider(
+      create: (context) => getIt<LanguageCubit>(),
+      child: const RaffApp(),
+    ),
+  );
 }
 
 class RaffApp extends StatelessWidget {
@@ -37,7 +42,7 @@ class RaffApp extends StatelessWidget {
         builder: (context, locale) => MaterialApp.router(
           debugShowCheckedModeBanner: false,
           title: 'RAFF APP',
-          locale: locale,
+          locale: const Locale('en'),
           themeMode: .dark,
           localizationsDelegates: [
             S.delegate,

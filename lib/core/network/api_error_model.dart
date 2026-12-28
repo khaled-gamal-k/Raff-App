@@ -11,5 +11,6 @@ class ApiErrorModel {
 
   const ApiErrorModel({this.code, this.message, this.data});
 
-  factory ApiErrorModel.fromJson(json) => _$ApiErrorModelFromJson(json);
+  factory ApiErrorModel.fromJson(Map<String, dynamic> json) =>
+      _$ApiErrorModelFromJson(json);
 }
