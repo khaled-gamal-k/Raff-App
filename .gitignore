@@ -34,7 +34,9 @@ test.json
 .pub/
 /build/
 /coverage/
-
+# Build artifacts
+**/build/
+**/.gradle/
 # Symbolication related
 app.*.symbols
 
