@@ -2,7 +2,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 class SupabaseService {
   final SupabaseClient _client = Supabase.instance.client;
-  String? get _currentUserId => _client.auth.currentUser?.id;
+  // String? get _currentUserId => _client.auth.currentUser?.id;
 
   Future<void> signUp(String name, String email, String password) async {
     final response = await _client.auth.signUp(
@@ -17,10 +17,7 @@ class SupabaseService {
     }
 
     if (user.identities?.isEmpty ?? false) {
-      throw const AuthException(
-        'User already registered',
-        code: 'user_already_exists',
-      );
+      throw const AuthException('User already registered', code: 'user_already_exists');
     }
   }
 
@@ -41,6 +38,15 @@ class SupabaseService {
     if (user == null) return [];
 
     final response = await _client.from('category_counts').select();
+
+    return response as List<Map<String, dynamic>>?;
+  }
+
+  Future<List<Map<String, dynamic>>?> getMyItems(String categoryID) async {
+    final user = _client.auth.currentUser;
+    if (user == null) return [];
+
+    final response = await _client.from('items').select().eq('category_id', categoryID);
 
     return response as List<Map<String, dynamic>>?;
   }

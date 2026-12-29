@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:go_router/go_router.dart';
 import 'package:raff_app/generated/l10n.dart';
 
 import '../theme/colors.dart';
@@ -19,7 +18,6 @@ extension ContextExtensions on BuildContext {
   // Localization
   S get l10n => S.of(this);
   Locale get locale => Localizations.localeOf(this);
-
 
   // SnackBar
   void showSnackBar({required String message, bool isError = true}) {
@@ -43,8 +41,13 @@ extension ContextExtensions on BuildContext {
           content: Row(
             spacing: 12,
             children: [
-              Icon(isError ? Icons.error_outline : Icons.check_circle_outline, color: color),
-              Expanded(child: Text(message, style: AppTextStyles.label14SemiBold)),
+              Icon(
+                isError ? Icons.error_outline : Icons.check_circle_outline,
+                color: color,
+              ),
+              Expanded(
+                child: Text(message, style: AppTextStyles.label14SemiBold),
+              ),
             ],
           ),
         ),

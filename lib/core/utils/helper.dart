@@ -60,4 +60,43 @@ abstract class Helper {
         .games => ctx.l10n.games_count(count),
         _ => '',
       };
+
+  static const Map<int, String> _moviesGenresMap = {
+    28: 'Action',
+    12: 'Adventure',
+    16: 'Animation',
+    35: 'Comedy',
+    80: 'Crime',
+    99: 'Documentary',
+    18: 'Drama',
+    10751: 'Family',
+    14: 'Fantasy',
+    36: 'History',
+    27: 'Horror',
+    10402: 'Music',
+    9648: 'Mystery',
+    10749: 'Romance',
+    878: 'Science Fiction',
+    10770: 'TV Movie',
+    53: 'Thriller',
+    10752: 'War',
+    37: 'Western',
+  };
+  static const String _posterImageBaseUrl = 'https://image.tmdb.org/t/p/original';
+  static const String _smallPosterImageBaseUrl = 'https://image.tmdb.org/t/p/w200';
+  static const String _mediumPosterImageBaseUrl = 'https://image.tmdb.org/t/p/w342';
+  static const String _backdropImageBaseUrl = 'https://image.tmdb.org/t/p/w1280';
+
+  static List<String> getGenres(List<int> genreIds) => genreIds
+      .map((id) => _moviesGenresMap[id] ?? 'Unknown')
+      .where((name) => name != 'Unknown')
+      .toList();
+
+  static String getPosterImage(String posterPath) => _posterImageBaseUrl + posterPath;
+
+  static String getSmallPosterImage(String posterPath) => _smallPosterImageBaseUrl + posterPath;
+
+  static String getMediumPosterImage(String posterPath) => _mediumPosterImageBaseUrl + posterPath;
+
+  static String getBackdropImage(String posterPath) => _backdropImageBaseUrl + posterPath;
 }

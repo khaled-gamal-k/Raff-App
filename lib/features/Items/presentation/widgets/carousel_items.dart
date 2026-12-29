@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:raff_app/core/utils/app_constants.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 import '../../../../core/theme/colors.dart';
+import '../../data/models/items_model.dart';
 import 'carousel_card.dart';
 
 class CarouselItems extends StatefulWidget {
-  const CarouselItems({super.key});
+  const CarouselItems({super.key, required this._items});
+  final List<ItemsModel> _items;
 
   @override
   State<CarouselItems> createState() => _CarouselItemsState();
@@ -26,19 +27,15 @@ class _CarouselItemsState extends State<CarouselItems> {
 
   @override
   Widget build(BuildContext context) {
+    final int length = widget._items.length > 5 ? 5 : widget._items.length;
     return Column(
       spacing: 10.h,
       children: [
         SizedBox(
           child: CarouselSlider.builder(
             carouselController: _carouselSliderController,
-            itemCount: 5,
-            itemBuilder: ((_, index, _) => const CarouselCard(
-              title: 'Ember Keep',
-              meta: 'PC · Action RPG',
-              rating: '4.8',
-              image: AssetImage(AppConstants.moviesCardBg),
-            )),
+            itemCount: length,
+            itemBuilder: (_, idx, _) => CarouselCard(item: widget._items[idx]),
             options: CarouselOptions(
               height: 184.h,
               viewportFraction: 0.7,
@@ -55,7 +52,7 @@ class _CarouselItemsState extends State<CarouselItems> {
           valueListenable: _activeIDX,
           builder: (_, value, _) => AnimatedSmoothIndicator(
             activeIndex: value,
-            count: 5,
+            count: length,
             onDotClicked: (index) => _carouselSliderController.animateToPage(index),
             effect: ExpandingDotsEffect(
               dotWidth: 6.w,

@@ -13,7 +13,7 @@ class CardOverlay extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: .symmetric(horizontal: 12.w, vertical: 8.h),
+      padding: const .symmetric(horizontal: 20, vertical: 15),
       width: .infinity,
       decoration: BoxDecoration(
         color: AppColors.overLay.withValues(alpha: .78),

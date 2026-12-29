@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:raff_app/features/Items/presentation/cubit/items_cubit.dart';
 
 import '../../features/Items/presentation/screens/my_items_screen.dart';
 import '../../features/auth/presentation/cubit/auth_cubit.dart';
@@ -63,21 +64,30 @@ class AppRouter {
         path: Routers.movies,
         builder: (_, state) {
           final categoryID = state.extra as String;
-          return MyItemsScreen(itemType: .movies, categoryID: categoryID);
+          return BlocProvider(
+            create: (context) => getIt<ItemsCubit>()..fetchMyItems(categoryID),
+            child: MyItemsScreen(itemType: .movies, categoryID: categoryID),
+          );
         },
       ),
       GoRoute(
         path: Routers.games,
         builder: (_, state) {
           final categoryID = state.extra as String;
-          return MyItemsScreen(itemType: .games, categoryID: categoryID);
+          return BlocProvider(
+            create: (context) => getIt<ItemsCubit>()..fetchMyItems(categoryID),
+            child: MyItemsScreen(itemType: .games, categoryID: categoryID),
+          );
         },
       ),
       GoRoute(
         path: Routers.anime,
         builder: (_, state) {
           final categoryID = state.extra as String;
-          return MyItemsScreen(itemType: .anime, categoryID: categoryID);
+          return BlocProvider(
+            create: (context) => getIt<ItemsCubit>()..fetchMyItems(categoryID),
+            child: MyItemsScreen(itemType: .anime, categoryID: categoryID),
+          );
         },
       ),
     ],

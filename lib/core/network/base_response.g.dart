@@ -10,9 +10,10 @@ BaseResponse<T> _$BaseResponseFromJson<T>(
   Map<String, dynamic> json,
   T Function(Object? json) fromJsonT,
 ) => BaseResponse<T>(
-  code: (json['code'] as num?)?.toInt(),
-  status: json['status'] as String?,
-  data: _$nullableGenericFromJson(json['data'], fromJsonT),
+  count: (json['count'] as num).toInt(),
+  next: json['next'] as String?,
+  previous: json['previous'] as String?,
+  results: _$nullableGenericFromJson(json['results'], fromJsonT),
 );
 
 T? _$nullableGenericFromJson<T>(

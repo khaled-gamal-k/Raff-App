@@ -3,7 +3,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 extension WidgetExtensions on Widget {
   Widget get center => Center(child: this);
-  Widget paddingAll(double value) => Padding(padding: .all(value.r), child: this);
+  Widget paddingAll(double value) =>
+      Padding(padding: .all(value.r), child: this);
   Widget paddingSym({double h = 0, double v = 0}) => Padding(
     padding: .symmetric(horizontal: h.w, vertical: v.h),
     child: this,

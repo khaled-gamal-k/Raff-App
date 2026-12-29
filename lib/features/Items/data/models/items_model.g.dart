@@ -22,6 +22,8 @@ ItemsModel _$ItemsModelFromJson(Map<String, dynamic> json) => ItemsModel(
       ? null
       : DateTime.parse(json['created_at'] as String),
   genres: (json['genres'] as List<dynamic>?)?.map((e) => e as String).toList(),
+  releaseDate: json['release_date'] as String?,
+  posterUrl: json['poster_url'] as String?,
 );
 
 Map<String, dynamic> _$ItemsModelToJson(ItemsModel instance) =>
@@ -32,11 +34,13 @@ Map<String, dynamic> _$ItemsModelToJson(ItemsModel instance) =>
       'title': instance.title,
       'description': instance.description,
       'cover_url': instance.coverUrl,
+      'poster_url': instance.posterUrl,
       'status': instance.status,
       'rating': instance.rating,
       'note': instance.note,
       'external_id': instance.externalId,
       'external_source': instance.externalSource,
+      'release_date': instance.releaseDate,
       'created_at': instance.createdAt?.toIso8601String(),
       'genres': instance.genres,
     };

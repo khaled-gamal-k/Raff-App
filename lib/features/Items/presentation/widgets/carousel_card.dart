@@ -1,23 +1,18 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:raff_app/core/extensions/widgets_extensions.dart';
 import 'package:raff_app/core/theme/text_style.dart';
+import 'package:raff_app/features/Items/data/models/items_model.dart';
 
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/theme/colors.dart';
+import 'glass_pill.dart';
 
 class CarouselCard extends StatelessWidget {
-  const CarouselCard({
-    super.key,
-    required this.title,
-    required this.meta,
-    required this.rating,
-    required this.image,
-    this.onPlay,
-  });
+  const CarouselCard({super.key, required this._item, this.onPlay});
 
-  final String title, meta, rating;
-  final ImageProvider image;
+  final ItemsModel _item;
   final VoidCallback? onPlay;
 
   @override
@@ -28,7 +23,16 @@ class CarouselCard extends StatelessWidget {
       child: Stack(
         fit: .expand,
         children: [
-          Image(image: image, fit: BoxFit.cover),
+          CachedNetworkImage(
+            imageUrl: _item.posterUrl ?? "",
+            fit: .cover,
+            memCacheWidth: 400,
+            placeholder: (context, url) => const ColoredBox(color: AppColors.surface),
+            errorWidget: (context, url, error) => ColoredBox(
+              color: AppColors.surface,
+              child: Icon(Icons.movie_outlined, color: AppColors.textMuted, size: 28.r),
+            ),
+          ),
           DecoratedBox(
             decoration: BoxDecoration(
               gradient: LinearGradient(
@@ -51,8 +55,8 @@ class CarouselCard extends StatelessWidget {
   Widget _topRow(BuildContext context) => Row(
     mainAxisAlignment: .spaceBetween,
     children: [
-      _glassPill(child: Text(context.l10n.up_next, style: AppTextStyles.tag11ExBold)),
-      _glassPill(
+      GlassPill(child: Text(context.l10n.up_next, style: AppTextStyles.tag11ExBold)),
+      GlassPill(
         horizontal: 9,
         vertical: 2,
         radius: 12,
@@ -61,7 +65,7 @@ class CarouselCard extends StatelessWidget {
           spacing: 4,
           children: [
             Icon(Icons.star_rounded, color: AppColors.rating, size: 14.r),
-            Text(rating, style: AppTextStyles.rating12ExBold),
+            Text(_item.rating?.toString() ?? "", style: AppTextStyles.rating12ExBold),
           ],
         ),
       ),
@@ -76,8 +80,16 @@ class CarouselCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: .start,
           children: [
-            Text(title, maxLines: 1, overflow: .ellipsis, style: AppTextStyles.title19ExBold),
-            Text(meta, style: AppTextStyles.caption13Muted),
+            Text(
+              _item.title ?? "",
+              maxLines: 1,
+              overflow: .ellipsis,
+              style: AppTextStyles.title19ExBold,
+            ),
+            Text(
+              '${_item.releaseDate?.split('-').firstOrNull ?? ""} - ${_item.genres?.firstOrNull ?? ""}',
+              style: AppTextStyles.caption13Muted,
+            ),
           ],
         ),
       ),
@@ -107,19 +119,5 @@ class CarouselCard extends StatelessWidget {
         child: Icon(Icons.play_arrow_rounded, color: Colors.white, size: 26.r),
       ),
     ),
-  );
-
-  Widget _glassPill({
-    required Widget child,
-    double horizontal = 10,
-    double vertical = 3,
-    double radius = 10,
-  }) => Container(
-    padding: .symmetric(horizontal: horizontal.w, vertical: vertical.h),
-    decoration: BoxDecoration(
-      color: AppColors.background.withValues(alpha: 0.8),
-      borderRadius: .circular(radius.r),
-    ),
-    child: child,
   );
 }

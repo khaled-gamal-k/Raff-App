@@ -4,21 +4,23 @@ part 'items_model.g.dart';
 
 @JsonSerializable(fieldRename: .snake)
 class ItemsModel {
-  String? id;
-  String? userId;
-  String? categoryId;
-  String? title;
-  String? description;
-  String? coverUrl;
-  String? status;
-  int? rating;
-  String? note;
-  String? externalId;
-  String? externalSource;
-  DateTime? createdAt;
-  List<String>? genres;
+  final String? id;
+  final String? userId;
+  final String? categoryId;
+  final String? title;
+  final String? description;
+  final String? coverUrl;
+  final String? posterUrl;
+  final String? status;
+  final int? rating;
+  final String? note;
+  final String? externalId;
+  final String? externalSource;
+  final String? releaseDate;
+  final DateTime? createdAt;
+  final List<String>? genres;
 
-  ItemsModel({
+  const ItemsModel({
     this.id,
     this.userId,
     this.categoryId,
@@ -32,6 +34,8 @@ class ItemsModel {
     this.externalSource,
     this.createdAt,
     this.genres,
+    this.releaseDate,
+    this.posterUrl,
   });
 
   factory ItemsModel.fromJson(Map<String, dynamic> json) => _$ItemsModelFromJson(json);
